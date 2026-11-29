@@ -58,7 +58,7 @@ export async function getStaticProps({ params }) {
   const cities = [...new Set(camps.map((c) => c.city).filter(Boolean))]
   const cityName = cities.find((city) => slugify(city) === params.city)
 
-  if (!cityName) return { notFound: true }
+  if (!cityName) return { notFound: true, revalidate: 300 }
 
   const filtered = camps.filter((c) => c.city === cityName)
 

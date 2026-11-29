@@ -136,7 +136,7 @@ export async function getStaticProps({ params }) {
   const categories = [...new Set(camps.map((c) => c.category).filter(Boolean))]
   const categoryName = categories.find((cat) => slugify(cat) === params.category)
 
-  if (!categoryName) return { notFound: true }
+  if (!categoryName) return { notFound: true, revalidate: 300 }
 
   const filtered = camps.filter((c) => c.category === categoryName)
 
