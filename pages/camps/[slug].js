@@ -556,7 +556,9 @@ export async function getStaticProps({ params }) {
   const camps = await getAllCamps()
   const camp = camps.find((c) => c.slug === params.slug)
 
-  if (!camp) return { notFound: true }
+  // Re-check a missing camp every 5 minutes, so a listing added or switched
+  // back on in Airtable gets its page without waiting for a new deploy.
+  if (!camp) return { notFound: true, revalidate: 300 }
 
   const [relatedCamps, reviews] = await Promise.all([
     Promise.resolve(pickRelatedCamps(camp, camps)),
