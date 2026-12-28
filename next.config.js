@@ -12,5 +12,17 @@ const nextConfig = {
       { protocol: 'http', hostname: '**' },
     ],
   },
+  // A camp's page address comes from its name, so renaming a listing in
+  // Airtable moves its page. Send the old address (and any ?review=1 link
+  // already emailed to the camp) to the new one.
+  async redirects() {
+    return [
+      {
+        source: '/camps/umlauf-sculpture-garden-summer-camp',
+        destination: '/camps/umlauf-sculpture-garden-museum-summer-art-camp',
+        permanent: true,
+      },
+    ]
+  },
 }
 module.exports = nextConfig
