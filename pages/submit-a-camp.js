@@ -1,26 +1,7 @@
 import { useState } from 'react'
 import Layout from '../components/Layout'
 import { SITE } from '../lib/site'
-
-const CATEGORIES = [
-  'Arts & Creativity',
-  'STEM & Technology',
-  'Nature & Outdoor',
-  'Sports & Athletics',
-  'Basketball',
-  'Baseball',
-  'Football',
-  'Soccer',
-  'Tennis',
-  'Volleyball',
-  'Golf',
-  'General Day Camp',
-  'Municipal / Public',
-  'Faith-based / Christian',
-  'Jewish / Cultural',
-  'Special Needs / Inclusive',
-  'Language Immersion',
-]
+import { SUBMIT_CATEGORIES } from '../lib/submitCategories'
 
 const CITIES = [...SITE.submitCities, 'Other']
 
@@ -104,7 +85,8 @@ export default function SubmitACamp() {
           <div>
             <label className="block text-sm font-medium text-brand-ink mb-1">Camp Website</label>
             <input
-              type="url"
+              type="text"
+              inputMode="url"
               name="url"
               value={form.url}
               onChange={handleChange}
@@ -126,7 +108,7 @@ export default function SubmitACamp() {
                 className="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-coral text-brand-ink"
               >
                 <option value="">Select a category</option>
-                {CATEGORIES.map((cat) => (
+                {SUBMIT_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>{cat}</option>
                 ))}
               </select>
